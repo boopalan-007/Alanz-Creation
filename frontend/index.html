@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alanz Creation AI | Event Management System</title>
+
+    <script src="theme.js"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background Aura -->
+    <div class="bg-aura" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" aria-hidden="true"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- ================= LOGIN FORM ================= -->
+        <div class="login-card" id="loginForm">
+
+            <h1 class="logo">
+                <span>Alanz</span> Creation
+            </h1>
+
+            <h2 class="title">
+                EVENT MANAGEMENT
+            </h2>
+
+            <h3 class="subtitle">
+                POWERED WITH AI
+            </h3>
+
+            <p id="loginStatus" class="auth-status" role="status" hidden></p>
+
+            <form id="loginFormElement" novalidate>
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email Address" autocomplete="email" required>
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                    <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Show password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <button type="submit" class="btn" id="loginBtn">
+                    Login
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <button type="button" class="google-btn" id="googleLogin">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google Logo"
+                    class="google-icon">
+                Continue with Google
+            </button>
+
+            <p class="bottom-text">
+                Don't have an account?
+                <a href="#" id="showSignup">
+                    Sign Up
+                </a>
+            </p>
+
+        </div>
+
+        <!-- ================= SIGNUP FORM ================= -->
+        <div class="login-card hidden" id="signupForm">
+
+            <h1 class="logo">
+                <span>Alanz</span> Creation
+            </h1>
+
+            <h2 class="title">
+                CREATE ACCOUNT
+            </h2>
+
+            <h3 class="subtitle">
+                JOIN EVENT MANAGEMENT
+            </h3>
+
+            <p id="signupStatus" class="auth-status" role="status" hidden></p>
+
+            <form id="signupFormElement" novalidate>
+                <div class="input-box">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="fullName" placeholder="Full Name" autocomplete="name" required>
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="phone" placeholder="10-Digit Mobile Number" maxlength="10" autocomplete="tel" required>
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="signupEmail" placeholder="Email Address" autocomplete="email" required>
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" autocomplete="new-password" required>
+                    <button type="button" class="toggle-password" data-target="signupPassword" aria-label="Show password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <button type="submit" class="btn" id="signupBtn">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <button type="button" class="google-btn" id="googleSignup">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google Logo"
+                    class="google-icon">
+                Continue with Google
+            </button>
+
+            <p class="bottom-text">
+                Already have an account?
+                <a href="#" id="showLogin">
+                    Login
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- JavaScript -->
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>

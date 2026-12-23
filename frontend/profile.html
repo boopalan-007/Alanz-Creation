@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alanz Creation | Profile</title>
+
+    <script src="theme.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-user"></i>
+            <h2>Profile <span>Info</span></h2>
+        </div>
+
+        <button type="button" id="backBtn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Dashboard
+        </button>
+    </header>
+
+    <!-- PROFILE -->
+    <section class="profile-container">
+
+        <div class="profile-card">
+            <div class="profile-photo-section">
+                <img
+                    id="profileImage"
+                    src="assets/images/profile.png"
+                    alt="Profile">
+
+                <input
+                    type="file"
+                    id="photoInput"
+                    accept="image/*"
+                    hidden>
+
+                <button type="button" id="changePhotoBtn">
+                    <i class="fa-solid fa-camera"></i>
+                    Change Photo
+                </button>
+            </div>
+
+            <h2 id="userName">Loading...</h2>
+            <p id="userEmail">Loading...</p>
+
+            <span class="badge">
+                ⭐ Alanz Member
+            </span>
+        </div>
+
+        <div class="details-card">
+            <h2>Profile Information</h2>
+
+            <div id="onboardingBanner" class="status-banner info" hidden>
+                Complete your profile details (Name, Phone, City) and click Save Profile to unlock your dashboard.
+            </div>
+
+            <div id="profileStatus" class="status-banner" role="status" hidden></div>
+
+            <div class="input-group">
+                <label for="nameInput">Full Name</label>
+                <input
+                    type="text"
+                    id="nameInput"
+                    placeholder="Enter your name"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <label for="emailInput">Email</label>
+                <input
+                    type="email"
+                    id="emailInput"
+                    readonly>
+            </div>
+
+            <div class="input-group">
+                <label for="phoneInput">Phone (10 digits)</label>
+                <input
+                    type="tel"
+                    id="phoneInput"
+                    maxlength="10"
+                    placeholder="Enter 10-digit phone number"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <label for="cityInput">City</label>
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Enter city"
+                    required>
+            </div>
+
+            <button type="button" id="saveBtn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Profile
+            </button>
+        </div>
+
+    </section>
+
+    <script type="module" src="profile.js"></script>
+
+</body>
+
+</html>

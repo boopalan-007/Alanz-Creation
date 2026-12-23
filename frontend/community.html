@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alanz Creation | Community</title>
+
+    <script src="theme.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="community.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            <i class="fa-solid fa-users"></i>
+            <h2>Alanz <span>Community</span></h2>
+        </div>
+
+        <button id="backBtn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Dashboard
+        </button>
+
+    </header>
+
+    <section class="hero">
+
+        <h1>👥 Community Feed</h1>
+
+        <p>
+            Connect with event organizers and participants.
+        </p>
+
+    </section>
+
+    <section class="post-box">
+
+        <textarea
+            id="postText"
+            placeholder="Share something with the community..."></textarea>
+
+        <button id="postBtn">
+            <i class="fa-solid fa-paper-plane"></i>
+            Post
+        </button>
+
+    </section>
+
+    <section class="feed">
+
+        <h2>Recent Posts</h2>
+
+        <div id="communityFeed">
+
+            <!-- Firebase Posts -->
+
+        </div>
+
+    </section>
+
+    <script type="module" src="community.js"></script>
+
+</body>
+
+</html>

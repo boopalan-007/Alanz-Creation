@@ -1,0 +1,816 @@
+/* ==========================================
+   ALANZ CREATION
+   PREMIUM CREATE EVENT UI
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#050816;
+
+    color:white;
+
+    overflow-x:hidden;
+
+}
+
+
+
+/* ===============================
+   ANIMATED BACKGROUND
+================================ */
+
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-1;
+    
+    background:
+
+    radial-gradient(circle at top left,
+    #8b5cf6,
+    transparent 35%),
+
+
+    radial-gradient(circle at bottom right,
+    #06b6d4,
+    transparent 35%),
+
+
+    linear-gradient(
+    135deg,
+    #050816,
+    #111827
+    );
+
+
+}
+
+
+
+
+
+/* ===============================
+   MAIN CARD
+================================ */
+
+
+.event-container{
+
+
+    width:90%;
+
+    max-width:1100px;
+
+
+    margin:40px auto;
+
+
+    padding:45px;
+
+
+
+    background:
+
+    rgba(255,255,255,0.08);
+
+
+
+    backdrop-filter:
+
+    blur(25px);
+
+
+
+    border:
+
+    1px solid rgba(255,255,255,0.15);
+
+
+
+    border-radius:30px;
+
+
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,.5);
+
+
+
+    animation:
+
+    slideUp .8s ease;
+
+
+}
+
+
+
+
+@keyframes slideUp{
+
+from{
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+}
+
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+}
+
+
+
+
+
+
+
+/* ===============================
+   BRAND
+================================ */
+
+
+.brand{
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    gap:15px;
+
+
+    margin-bottom:30px;
+
+
+}
+
+
+
+.logo{
+
+
+    width:60px;
+
+    height:60px;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    border-radius:18px;
+
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #06b6d4,
+    #8b5cf6
+    );
+
+
+    font-size:30px;
+
+
+    box-shadow:
+
+    0 10px 30px rgba(0,245,255,.4);
+
+
+}
+
+
+
+.brand-text h2{
+
+
+    font-size:28px;
+
+    font-weight:800;
+
+
+}
+
+
+
+.brand-text h2 span{
+
+
+    background:
+
+    linear-gradient(
+    90deg,
+    #06b6d4,
+    #8b5cf6
+    );
+
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+
+}
+
+
+
+.brand-text p{
+
+
+    color:#cbd5e1;
+
+    font-size:13px;
+
+
+}
+
+
+
+
+
+
+/* ===============================
+   TITLE
+================================ */
+
+
+.title-section{
+
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+
+}
+
+
+
+.title-section h1{
+
+
+    font-size:40px;
+
+    font-weight:800;
+
+
+    background:
+
+    linear-gradient(
+    90deg,
+    #00f5ff,
+    #a855f7
+    );
+
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+
+}
+
+
+
+.subtitle{
+
+
+    margin-top:10px;
+
+    color:#cbd5e1;
+
+}
+
+
+
+
+
+
+
+/* ===============================
+   FORM GRID
+================================ */
+
+
+.grid{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(2,1fr);
+
+
+    gap:28px 35px;
+
+
+}
+
+
+
+
+
+
+/* ===============================
+   INPUT BOX
+================================ */
+
+
+.input-box{
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:10px;
+
+
+}
+
+
+
+.input-box.full{
+
+
+    grid-column:span 2;
+
+
+}
+
+
+
+
+
+
+label{
+
+
+    font-size:15px;
+
+
+    font-weight:600;
+
+
+    color:#e2e8f0;
+
+
+}
+
+
+
+label i{
+
+
+    margin-right:8px;
+
+    color:#22d3ee;
+
+
+}
+
+
+
+
+
+/* ===============================
+   INPUT STYLE
+================================ */
+
+
+input,
+select,
+textarea{
+
+
+    width:100%;
+
+
+    padding:16px 18px;
+
+
+    border-radius:15px;
+
+
+
+    border:
+
+    1px solid rgba(255,255,255,.2);
+
+
+
+    background:
+
+    rgba(255,255,255,.1);
+
+
+
+    color:white;
+
+
+    outline:none;
+
+
+    font-size:15px;
+
+
+    transition:.3s;
+
+
+}
+
+
+
+
+input::placeholder,
+textarea::placeholder{
+
+
+    color:#94a3b8;
+
+
+}
+
+
+
+
+select option{
+
+
+    color:black;
+
+
+}
+
+
+
+
+input:focus,
+select:focus,
+textarea:focus{
+
+
+    border-color:#06b6d4;
+
+
+    box-shadow:
+
+    0 0 20px rgba(6,182,212,.4);
+
+
+}
+
+
+
+
+
+textarea{
+
+
+    resize:none;
+
+
+}
+
+
+
+
+
+
+/* ===============================
+   BUTTON
+================================ */
+
+
+button{
+
+
+    margin-top:35px;
+
+
+    width:100%;
+
+
+    padding:17px;
+
+
+    border:none;
+
+
+    border-radius:18px;
+
+
+
+    background:
+
+    linear-gradient(
+    90deg,
+    #06b6d4,
+    #8b5cf6
+    );
+
+
+    color:white;
+
+
+    font-size:18px;
+
+
+    font-weight:700;
+
+
+    cursor:pointer;
+
+
+    transition:.4s;
+
+
+}
+
+
+
+
+button i{
+
+
+    margin-right:10px;
+
+
+}
+
+
+
+
+button:hover{
+
+
+    transform:
+
+    translateY(-5px);
+
+
+
+    box-shadow:
+
+    0 15px 35px rgba(139,92,246,.5);
+
+
+}
+
+
+
+
+
+
+
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+
+@media(max-width:850px){
+
+
+.grid{
+
+
+    grid-template-columns:1fr;
+
+
+}
+
+
+
+.input-box.full{
+
+
+    grid-column:span 1;
+
+
+}
+
+
+
+.event-container{
+
+
+    padding:25px;
+
+
+}
+
+
+
+.title-section h1{
+
+
+    font-size:32px;
+
+
+}
+
+
+
+}
+
+
+
+
+@media(max-width:500px){
+
+
+.brand-text h2{
+
+
+    font-size:22px;
+
+
+}
+
+
+
+.event-container{
+
+
+    width:95%;
+
+
+}
+
+
+
+}
+
+
+#publishBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#formMessage {
+    margin-top: 15px;
+    text-align: center;
+    color: #ff7070;
+    font-size: 14px;
+}
+
+#mapLink {
+    width: 100%;
+}
+
+/* CATEGORY EVENT IMAGE PREVIEW */
+
+.event-image-preview {
+    margin-top: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.event-image-preview img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+}
+
+.event-image-preview p {
+    margin-top: 10px;
+    text-align: center;
+    color: #22d3ee;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.top-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.nav-pill:hover {
+    border-color: #06b6d4;
+    color: #22d3ee;
+}
+
+#formMessage.success {
+    color: #4ade80;
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+    background: #f2f6fc;
+    color: #172033;
+}
+
+body.light-mode .background {
+    background:
+        radial-gradient(circle at top left, rgba(139, 92, 246, 0.14), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(6, 182, 212, 0.16), transparent 35%),
+        linear-gradient(135deg, #f2f6fc, #e6effa);
+}
+
+body.light-mode .event-container {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(23, 32, 51, 0.1);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+}
+
+body.light-mode .brand-text p,
+body.light-mode .subtitle {
+    color: #475569;
+}
+
+body.light-mode label {
+    color: #1e293b;
+}
+
+body.light-mode input,
+body.light-mode select,
+body.light-mode textarea {
+    background: #f8fafc;
+    color: #172033;
+    border-color: rgba(23, 32, 51, 0.15);
+}
+
+body.light-mode .event-image-preview {
+    background: #f1f5f9;
+    border-color: rgba(23, 32, 51, 0.12);
+}
+
+body.light-mode .nav-pill {
+    background: #f1f5f9;
+    color: #172033;
+    border-color: rgba(23, 32, 51, 0.14);
+}
+
+body.light-mode #formMessage.success {
+    color: #15803d;
+}

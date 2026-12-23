@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alanz Creation | Settings</title>
+
+    <script src="theme.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-gear"></i>
+            <h2>Alanz <span>Settings</span></h2>
+        </div>
+
+        <button type="button" id="backBtn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Dashboard
+        </button>
+    </header>
+
+    <!-- SETTINGS -->
+    <section class="settings-container">
+
+        <div class="setting-card">
+            <div class="setting-info">
+                <h2>🌙 Appearance</h2>
+                <p id="themeLabel">Dark Mode Enabled</p>
+            </div>
+
+            <label class="switch" aria-label="Toggle Dark Mode">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-card">
+            <div class="setting-info">
+                <h2>🔔 Notifications</h2>
+                <p>Receive Event & Booking Notifications</p>
+            </div>
+
+            <label class="switch" aria-label="Toggle Notifications">
+                <input type="checkbox" id="notificationToggle" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-card">
+            <div class="setting-info">
+                <h2>🌍 Language</h2>
+                <p>Preferred Assistant & Platform Language</p>
+            </div>
+
+            <select id="language" aria-label="Select Language">
+                <option value="English">English</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Hindi">Hindi</option>
+            </select>
+        </div>
+
+        <div class="setting-card save-card">
+            <div class="setting-info">
+                <h2>💾 Save Preferences</h2>
+                <p id="settingsStatus" role="status">Save your settings to your account.</p>
+            </div>
+
+            <button type="button" id="saveBtn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Settings
+            </button>
+        </div>
+
+    </section>
+
+    <script type="module" src="settings.js"></script>
+
+</body>
+
+</html>

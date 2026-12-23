@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alanz Creation | AI Assistant</title>
+
+    <script src="theme.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="assistant.css">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one" aria-hidden="true"></div>
+    <div class="background-glow glow-two" aria-hidden="true"></div>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="ai-header">
+
+            <div class="brand-area">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h2>ALANZ <span>CREATION</span></h2>
+                    <p>INTELLIGENT EVENT EXPERIENCE</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="online-status" id="aiStatusBadge">
+                    <span class="status-dot"></span>
+                    <span id="aiStatusText">CHECKING AI...</span>
+                </div>
+
+                <a href="dashboard.html" class="home-button">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- INTRO -->
+            <section class="welcome-section">
+                <div class="ai-icon-large">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <div class="welcome-label">
+                    <span></span>
+                    YOUR SMART EVENT ASSISTANT
+                </div>
+
+                <h1>
+                    Meet <span>Alanz AI</span>
+                </h1>
+
+                <p>
+                    Your intelligent companion for discovering events,
+                    exploring bookings and planning unforgettable experiences.
+                </p>
+            </section>
+
+            <!-- CHAT PANEL -->
+            <section class="chat-panel">
+
+                <div class="chat-panel-header">
+                    <div class="chat-profile">
+                        <div class="chat-avatar">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+
+                        <div>
+                            <h3>Alanz AI Assistant</h3>
+                            <p><span class="status-dot"></span> <span id="chatSubStatus">Connecting to AI backend...</span></p>
+                        </div>
+                    </div>
+
+                    <div class="chat-header-actions">
+                        <button type="button" id="newChatBtn" class="new-chat-btn">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            New Chat
+                        </button>
+                        <div class="secure-label">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            ALANZ AI 
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHAT AREA -->
+                <div class="chat-area" id="chatBox">
+                    <div class="welcome-message">
+                        <div class="welcome-robot">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+
+                        <h3>How can I help you today?</h3>
+                        <p>
+                            Ask me anything about events, bookings
+                            or event planning.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS BAR (ALWAYS AVAILABLE) -->
+                <div class="quick-bar" id="quickBar">
+                    <button type="button" data-prompt="Show upcoming events">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Show upcoming events
+                    </button>
+
+                    <button type="button" data-prompt="Show event details">
+                        <i class="fa-solid fa-ticket"></i>
+                        Show event details
+                    </button>
+
+                    <button type="button" data-prompt="My bookings">
+                        <i class="fa-solid fa-bookmark"></i>
+                        My bookings
+                    </button>
+
+                    <button type="button" data-prompt="Help me plan an event">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        Help me plan an event
+                    </button>
+                </div>
+
+                <!-- TYPING LOADER -->
+                <div id="loader" class="loader" style="display:none;" role="status" aria-live="polite">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <small class="loader-text">Alanz AI is thinking...</small>
+                </div>
+
+                <!-- INPUT AREA -->
+                <div class="input-section">
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fa-regular fa-message"></i>
+                        </div>
+
+                        <input
+                            type="text"
+                            id="aiInput"
+                            placeholder="Ask Alanz AI anything..."
+                            autocomplete="off">
+
+                        <button id="sendBtn" type="button" aria-label="Send message">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                    <p class="input-note">
+                        <i class="fa-solid fa-lock"></i>
+                        Your conversations are saved to your account securely.
+                    </p>
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                POWERED BY <span>ALANZ CREATION</span> · AI EXPERIENCE
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="assistant.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+/* =======================================
+   GLOBAL
+======================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    min-height:100vh;
+}
+
+/* =======================================
+   HEADER
+======================================= */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:#1e293b;
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo i{
+    font-size:30px;
+    color:#38bdf8;
+}
+
+.logo h2{
+    font-size:28px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+#backBtn{
+    background:#38bdf8;
+    color:#fff;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+#backBtn:hover{
+    background:#0ea5e9;
+}
+
+/* =======================================
+   HERO
+======================================= */
+
+.hero{
+    text-align:center;
+    padding:50px 20px;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#cbd5e1;
+    font-size:17px;
+}
+
+/* =======================================
+   STATS
+======================================= */
+
+.stats{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card i{
+    font-size:35px;
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+.card h2{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#cbd5e1;
+}
+
+/* =======================================
+   TABLE
+======================================= */
+
+.table-section{
+    width:90%;
+    margin:50px auto;
+}
+
+.table-section h2{
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+thead{
+    background:#38bdf8;
+}
+
+thead th{
+    padding:16px;
+    color:#fff;
+    text-align:left;
+}
+
+tbody tr{
+    background:#1e293b;
+    border-bottom:1px solid #334155;
+}
+
+tbody tr:hover{
+    background:#273449;
+}
+
+tbody td{
+    padding:16px;
+    color:#e2e8f0;
+}
+
+/* =======================================
+   RESPONSIVE
+======================================= */
+
+@media(max-width:768px){
+
+.header{
+    flex-direction:column;
+    gap:20px;
+}
+
+.hero h1{
+    font-size:30px;
+}
+
+.table-section{
+    overflow-x:auto;
+}
+
+table{
+    min-width:700px;
+}
+
+}
+
+/* LIGHT MODE */
+
+body.light-mode{
+    background:#f2f6fc;
+    color:#172033;
+}
+
+body.light-mode .header{
+    background:#ffffff;
+    box-shadow:0 3px 15px rgba(15,23,42,.08);
+}
+
+body.light-mode .logo i,
+body.light-mode .logo span{
+    color:#0284c7;
+}
+
+body.light-mode .hero p,
+body.light-mode .card p{
+    color:#475569;
+}
+
+body.light-mode .card{
+    background:#ffffff;
+    color:#172033;
+    box-shadow:0 8px 25px rgba(15,23,42,.07);
+}
+
+body.light-mode .card i{
+    color:#0284c7;
+}
+
+body.light-mode tbody tr{
+    background:#ffffff;
+    border-bottom:1px solid #e2e8f0;
+}
+
+body.light-mode tbody tr:hover{
+    background:#f8fafc;
+}
+
+body.light-mode tbody td{
+    color:#1e293b;
+}
+
+body.light-mode thead{
+    background:#0284c7;
+}

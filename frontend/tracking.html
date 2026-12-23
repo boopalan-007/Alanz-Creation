@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alanz Creation | Live Tracking</title>
+
+    <script src="theme.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="tracking.css">
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-circle"></div>
+    <h2>Alanz Creation</h2>
+    <p>Loading live tracking...</p>
+</div>
+
+<div class="background">
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="container">
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+                <h2>Alanz <span>Creation</span></h2>
+                <p>Event Management Platform</p>
+            </div>
+        </div>
+
+        <ul>
+            <li id="dashboardBtn"><i class="fa-solid fa-house"></i><span>Dashboard</span></li>
+            <li id="eventsBtn"><i class="fa-solid fa-calendar-days"></i><span>Events</span></li>
+            <li id="bookingBtn"><i class="fa-solid fa-ticket"></i><span>Bookings</span></li>
+            <li class="active"><i class="fa-solid fa-location-dot"></i><span>Live Tracking</span></li>
+            <li id="assistantBtn"><i class="fa-solid fa-robot"></i><span>AI Assistant</span></li>
+            <li id="communityBtn"><i class="fa-solid fa-users"></i><span>Community</span></li>
+            <li id="analyticsBtn"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></li>
+            <li id="profileBtn"><i class="fa-solid fa-user"></i><span>Profile</span></li>
+            <li id="settingsBtn"><i class="fa-solid fa-gear"></i><span>Settings</span></li>
+            <li id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>📍 Live Event Tracking</h1>
+                <p>Track your booked event location and route.</p>
+            </div>
+
+            <div class="top-right">
+                <select id="eventSelect" aria-label="Select booked event">
+                    <option value="">Loading your bookings...</option>
+                </select>
+                <button type="button" id="notificationBtn" class="notification" aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+                <img id="headerProfileImg" src="assets/images/profile.png" class="profile-image" alt="Profile" title="View Profile">
+            </div>
+        </header>
+
+        <section class="tracking-hero">
+            <div class="hero-left">
+                <span class="live-badge">● LIVE TRACKING</span>
+                <h1>Reach Your Event <span>With Ease.</span></h1>
+                <p>View your current location, event venue, road distance and navigation route.</p>
+
+                <div class="hero-buttons">
+                    <button id="currentLocationBtn"><i class="fa-solid fa-location-crosshairs"></i> My Location</button>
+                    <button id="openMapBtn"><i class="fa-solid fa-map-location-dot"></i> Google Maps</button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="tracking-preview">
+                    <i class="fa-solid fa-satellite"></i>
+                    <h2 id="previewStatus">GPS READY</h2>
+                    <p id="previewText">Select a booked event to begin.</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="bookingMessage" class="booking-message" hidden>
+            <i class="fa-solid fa-ticket"></i>
+            <h2>No Booked Events Found</h2>
+            <p>You haven't booked an event yet. Book an event to access Live Tracking.</p>
+            <button id="bookNowBtn">Explore Events</button>
+        </div>
+
+        <section class="status-grid">
+            <div class="status-card">
+                <i class="fa-solid fa-circle-check"></i>
+                <h3>Tracking Status</h3>
+                <h2 id="trackingStatus">WAITING</h2>
+            </div>
+            <div class="status-card">
+                <i class="fa-solid fa-road"></i>
+                <h3>Road Distance</h3>
+                <h2 id="distance">--</h2>
+            </div>
+            <div class="status-card">
+                <i class="fa-solid fa-clock"></i>
+                <h3>Estimated Time</h3>
+                <h2 id="eta">--</h2>
+            </div>
+            <div class="status-card">
+                <i class="fa-solid fa-gauge-high"></i>
+                <h3>Your Speed</h3>
+                <h2 id="speed">0 km/h</h2>
+            </div>
+        </section>
+
+        <section class="tracking-dashboard">
+            <div class="map-card">
+                <div class="card-header">
+                    <h2>🛰 Live Event Map</h2>
+                    <span class="live-dot">● LIVE</span>
+                </div>
+
+                <div id="map"></div>
+
+                <div class="map-actions">
+                    <button id="refreshBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                    <button id="navigateBtn"><i class="fa-solid fa-location-arrow"></i> Navigate</button>
+                </div>
+            </div>
+
+            <div class="tracking-right">
+                <div class="info-card">
+                    <h2>👤 Organizer Details</h2>
+                    <table>
+                        <tr><td>Name</td><td id="organizer">--</td></tr>
+                        <tr><td>Phone</td><td id="phone">--</td></tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h2>🎉 Event Details</h2>
+                    <table>
+                        <tr><td>Event</td><td id="selectedEvent">No Event</td></tr>
+                        <tr><td>Venue</td><td id="venue">--</td></tr>
+                        <tr><td>Date</td><td id="eventDate">--</td></tr>
+                        <tr><td>Parking</td><td id="parkingStatus">Not provided</td></tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline">
+            <div class="timeline-header">
+                <div>
+                    <h2>📡 Live Activity</h2>
+                    <p>Real-time updates from your tracking session.</p>
+                </div>
+                <span class="live-badge">● LIVE</span>
+            </div>
+
+            <div id="activityList" class="activity-list">
+                <div class="empty-activity">Waiting for tracking activity...</div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-social">
+                <i class="fab fa-linkedin"></i>
+                <i class="fab fa-github"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-x-twitter"></i>
+            </div>
+            <p>© 2026 Alanz Creation. All rights reserved.</p>
+            <span>Event Management Platform</span>
+        </footer>
+    </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="tracking.js"></script>
+</body>
+</html>

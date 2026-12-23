@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Alanz Creation</title>
+
+    <script src="theme.js"></script>
+
+    <!-- Cashfree JS SDK v3 -->
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+
+    <link rel="stylesheet" href="./payment.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+          referrerpolicy="no-referrer">
+</head>
+<body>
+
+    <div class="background" aria-hidden="true">
+        <span></span><span></span><span></span>
+    </div>
+
+    <header class="header">
+        <a href="dashboard.html" class="logo">
+            <i class="fa-solid fa-ticket"></i>
+            ALANZ CREATION
+        </a>
+
+        <a href="booking.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> Back to Booking
+        </a>
+    </header>
+
+    <main class="payment-container">
+
+        <section class="hero">
+            <p class="eyebrow">SECURE CASHFREE CHECKOUT</p>
+            <h1>Complete Your <span>Booking</span></h1>
+            <p>Pay securely using UPI (GPay, PhonePe, Paytm), Cards, or Net Banking for instant ticket confirmation.</p>
+        </section>
+
+        <div class="payment-layout">
+
+            <section class="payment-card">
+                <h2>Automated Checkout</h2>
+                <p class="section-subtitle">Click below to open the secure Cashfree payment window.</p>
+
+                <div class="payment-section" style="text-align:center; padding:22px 16px; border-radius:14px; background:rgba(255,255,255,0.04); border:1px solid rgba(165,190,230,0.16); margin:16px 0;">
+                    <div style="font-size:34px; color:#22d3ee; margin-bottom:10px;">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 style="margin-bottom:8px;">All Payment Modes Supported</h3>
+                    <p style="font-size:13px; color:#cbd5e1; margin:0 0 14px;">
+                        GPay &bull; PhonePe &bull; Paytm &bull; Debit/Credit Cards &bull; Net Banking
+                    </p>
+                    <div style="display:flex; justify-content:center; gap:18px; font-size:22px; color:#94a3b8;">
+                        <i class="fa-brands fa-google-pay" title="Google Pay"></i>
+                        <i class="fa-regular fa-credit-card" title="Cards"></i>
+                        <i class="fa-solid fa-building-columns" title="Net Banking"></i>
+                    </div>
+                </div>
+
+                <div class="demo-notice">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>
+                        Payments are verified automatically in real time. Once completed, your entry ticket and QR code are generated immediately.
+                    </span>
+                </div>
+
+                <div class="payment-buttons">
+                    <button type="button" id="successBtn" class="success-btn">
+                        <i class="fa-solid fa-lock"></i>
+                        Pay Securely
+                    </button>
+
+                    <button type="button" id="cancelBtn" class="cancel-btn">
+                        Cancel Booking
+                    </button>
+                </div>
+            </section>
+
+            <aside class="summary-card">
+                <h2>Booking Summary</h2>
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+
+                <div class="summary-details">
+                    <div class="summary-item">
+                        <span>Booking ID</span>
+                        <strong id="bookingId">-</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Customer</span>
+                        <strong id="customerName">-</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Event</span>
+                        <strong id="eventName">-</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Event Date</span>
+                        <strong id="eventDate">-</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Tickets</span>
+                        <strong id="ticketCount">-</strong>
+                    </div>
+                </div>
+
+                <div class="total-section">
+                    <span>Total Amount</span>
+                    <strong id="totalAmount">₹0</strong>
+                </div>
+
+                <div class="status-section">
+                    <span>Payment Status</span>
+                    <strong id="paymentStatus" aria-live="polite">READY TO PAY</strong>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <div class="result-popup" id="resultPopup" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div class="result-content">
+            <i id="resultIcon" class="fa-solid fa-circle-check"></i>
+            <h2 id="resultTitle">Payment Result</h2>
+            <p id="resultMessage"></p>
+            <button type="button" id="resultButton">Continue</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        © 2026 Alanz Creation. All rights reserved.
+    </footer>
+
+    <script type="module" src="./payment.js"></script>
+</body>
+</html>

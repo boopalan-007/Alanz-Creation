@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alanz Creation | Create Event</title>
+
+    <script src="theme.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="create-event.css">
+</head>
+
+<body>
+
+    <div class="background" aria-hidden="true"></div>
+
+    <div class="event-container">
+
+        <div class="top-nav-row">
+            <a href="dashboard.html" class="nav-pill">
+                <i class="fa-solid fa-arrow-left"></i>
+                Dashboard
+            </a>
+            <a href="events.html" class="nav-pill">
+                <i class="fa-solid fa-calendar-days"></i>
+                Browse Events
+            </a>
+        </div>
+
+        <div class="brand">
+            <div class="logo">
+                <i class="fa-solid fa-cube"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>Alanz <span>Creation</span></h2>
+                <p>AI Powered Event Platform</p>
+            </div>
+        </div>
+
+        <div class="title-section">
+            <h1>🚀 Create Event</h1>
+            <p class="subtitle">Publish your event in Alanz Creation</p>
+        </div>
+
+        <form id="eventForm">
+
+            <div class="grid">
+
+                <div class="input-box">
+                    <label for="eventName">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Event Name
+                    </label>
+                    <input id="eventName" type="text"
+                        placeholder="Enter event name" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="category">
+                        <i class="fa-solid fa-layer-group"></i>
+                        Category
+                    </label>
+
+                    <select id="category" required>
+                        <option value="Technology">Technology</option>
+                        <option value="AI">AI</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Hackathon">Hackathon</option>
+                        <option value="Conference">Conference</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Business">Business</option>
+                    </select>
+
+                    <div class="event-image-preview">
+                        <img id="categoryImage" src="" alt="Selected event category">
+                        <p id="imageLabel">Technology Event Image</p>
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <label for="eventDate">
+                        <i class="fa-solid fa-calendar"></i>
+                        Event Date
+                    </label>
+                    <input id="eventDate" type="date" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="eventTime">
+                        <i class="fa-solid fa-clock"></i>
+                        Event Time
+                    </label>
+                    <input id="eventTime" type="time" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Event Venue
+                    </label>
+                    <input id="location" type="text"
+                        placeholder="Example: CODISSIA, Coimbatore" required>
+                </div>
+
+                <!-- GOOGLE MAPS LINK - MANDATORY -->
+
+                <div class="input-box">
+                    <label for="mapLink">
+                        <i class="fa-solid fa-map"></i>
+                        Google Maps Link *
+                    </label>
+
+                    <input
+                        id="mapLink"
+                        type="url"
+                        placeholder="Paste Google Maps link here"
+                        required
+                        autocomplete="url"
+                    >
+
+                    <small>Google Maps location link is mandatory for publishing an event.</small>
+                </div>
+
+                <div class="input-box">
+                    <label for="price">
+                        <i class="fa-solid fa-ticket"></i>
+                        Ticket Price (₹)
+                    </label>
+                    <input id="price" type="number"
+                        placeholder="500 (or 0 for free)" min="0" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="seats">
+                        <i class="fa-solid fa-users"></i>
+                        Total Seats
+                    </label>
+                    <input id="seats" type="number"
+                        placeholder="200" min="1" required>
+                </div>
+
+                <div class="input-box">
+                    <label for="parking">
+                        <i class="fa-solid fa-square-parking"></i>
+                        Parking Availability
+                    </label>
+                    <select id="parking" required>
+                        <option value="Available">Available</option>
+                        <option value="Limited">Limited</option>
+                        <option value="Not Available">Not Available</option>
+                    </select>
+                </div>
+
+                <div class="input-box">
+                    <label for="organizerPhone">
+                        <i class="fa-solid fa-phone"></i>
+                        Organizer Contact (Optional)
+                    </label>
+                    <input id="organizerPhone" type="tel"
+                        maxlength="10"
+                        placeholder="10-digit phone number">
+                </div>
+
+                <div class="form-group">
+    <label for="creatorUpiId">Creator UPI ID (for 90% payout)</label>
+    <input
+        type="text"
+        id="creatorUpiId"
+        placeholder="e.g., 9876543210@ybl or name@okaxis"
+    />
+    <small style="color:#91a0ba;">
+        10% platform commission will be deducted per booking.
+    </small>
+</div>
+
+                <div class="input-box full">
+                    <label for="organizer">
+                        <i class="fa-solid fa-user-tie"></i>
+                        Organizer
+                    </label>
+                    <input id="organizer" type="text"
+                        placeholder="Organizer name" required>
+                </div>
+
+                <div class="input-box full">
+                    <label for="description">
+                        <i class="fa-solid fa-align-left"></i>
+                        Description
+                    </label>
+                    <textarea id="description"
+                        placeholder="Write event details..."
+                        rows="5" required></textarea>
+                </div>
+
+            </div>
+
+            <button id="publishBtn" type="submit">
+                <i class="fa-solid fa-rocket"></i>
+                Publish Event
+            </button>
+
+            <p id="formMessage" role="status"></p>
+
+        </form>
+
+    </div>
+
+    <script type="module" src="create-event.js"></script>
+
+</body>
+</html>

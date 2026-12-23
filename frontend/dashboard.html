@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alanz Creation | Dashboard</title>
+
+    <script src="theme.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-circle"></div>
+        <h2>Alanz Creation</h2>
+        <p>Preparing your dashboard...</p>
+    </div>
+
+    <!-- BACKGROUND -->
+    <div class="background" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-cube"></i>
+                <div>
+                    <h2>Alanz <span>Creation</span></h2>
+                    <p>Event Management Platform</p>
+                </div>
+            </div>
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <ul>
+                <li class="active" id="dashboardBtn">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </li>
+
+                <li id="eventsBtn">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Events</span>
+                </li>
+
+                <li id="bookingBtn">
+                    <i class="fa-solid fa-ticket"></i>
+                    <span>Bookings</span>
+                </li>
+
+                <li id="trackingBtn">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Live Tracking</span>
+                </li>
+
+                <li id="assistantBtn">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>AI Assistant</span>
+                </li>
+
+                <li id="communityBtn">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Community</span>
+                </li>
+
+                <li id="analyticsBtn">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </li>
+            </ul>
+
+            <p class="nav-label">ACCOUNT</p>
+
+            <ul>
+                <li id="profileBtn">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile</span>
+                </li>
+
+                <li id="settingsBtn">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </li>
+
+                <li id="logoutBtn" class="logout-item">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                    <strong>Alanz Secure</strong>
+                    <small>Your workspace</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button
+                        class="mobile-menu-btn"
+                        id="mobileMenuBtn"
+                        type="button"
+                        aria-label="Open navigation menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div class="welcome-area">
+                        <span class="top-label">YOUR WORKSPACE</span>
+                        <h1>
+                            Welcome back,
+                            <span id="userName">User</span>
+                            👋
+                        </h1>
+                    </div>
+                </div>
+
+                <div class="top-right">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            id="searchInput"
+                            type="text"
+                            placeholder="Search events...">
+                    </div>
+
+                    <div class="notification-wrapper">
+                        <button
+                            class="notification"
+                            id="notificationBtn"
+                            type="button"
+                            aria-label="Notifications"
+                            aria-expanded="false">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="notification-dot" id="notificationDot" hidden></span>
+                        </button>
+
+                        <div class="notification-panel" id="notificationPanel" hidden>
+                            <div class="notification-panel-header">
+                                <h3>Notifications</h3>
+                                <button type="button" id="markReadBtn">Mark read</button>
+                            </div>
+                            <div class="notification-list" id="notificationList">
+                                <p class="notification-empty">Loading notifications...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        class="theme-toggle"
+                        id="themeToggle"
+                        type="button"
+                        aria-label="Switch theme"
+                        aria-pressed="false">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <img
+                        class="profile-image"
+                        id="profileImage"
+                        src="assets/images/profile.png"
+                        alt="Profile">
+
+                </div>
+
+            </header>
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <div class="hero-content">
+                    <span class="tag">
+                        <i class="fa-solid fa-sparkles"></i>
+                        EVENT MANAGEMENT PLATFORM
+                    </span>
+
+                    <h1>
+                        Make Every Event
+                        <span>Unforgettable.</span>
+                    </h1>
+
+                    <p>
+                        Discover events, manage bookings, connect with your community
+                        and organize memorable experiences with Alanz Creation.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <button type="button" class="primary-btn" id="exploreEventsBtn">
+                            <i class="fa-solid fa-compass"></i>
+                            Explore Events
+                        </button>
+
+                        <button type="button" class="secondary-btn" id="createEventBtn">
+                            <i class="fa-solid fa-plus"></i>
+                            Create Event
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <img
+                        src="assets/images/alanz-hero.png"
+                        alt="Event management">
+                </div>
+
+                <div class="hero-decoration"></div>
+
+            </section>
+
+            <!-- STATS -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon cyan">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <div>
+                        <p>Total Events</p>
+                        <h2 id="eventCount">Loading...</h2>
+                        <small>
+                            <i class="fa-solid fa-chart-line"></i>
+                            Events published
+                        </small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+                    <div>
+                        <p>Total Bookings</p>
+                        <h2 id="bookingCount">Loading...</h2>
+                        <small>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Booking records
+                        </small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <p>Community</p>
+                        <h2 id="communityCount">Loading...</h2>
+                        <small>
+                            <i class="fa-solid fa-user-group"></i>
+                            Members
+                        </small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <p>Platform Rating</p>
+                        <h2>4.9</h2>
+                        <small>
+                            <i class="fa-solid fa-star"></i>
+                            Sample display
+                        </small>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">SHORTCUTS</span>
+                        <h2>Quick Actions</h2>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button type="button" id="quickCreateEvent">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                        <span>Create Event</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                    </button>
+
+                    <button type="button" id="quickBookings">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>Book Event</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                    </button>
+
+                    <button type="button" id="quickCommunity">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Community</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                    </button>
+
+                    <button type="button" id="quickAnalytics">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Analytics</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- UPCOMING EVENTS -->
+            <section class="events-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">DISCOVER</span>
+                        <h2>Upcoming Events</h2>
+                        <p>
+                            Explore the latest events on Alanz Creation.
+                        </p>
+                    </div>
+
+                    <button type="button" class="view-all-btn" id="viewAllEventsBtn">
+                        View All
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="dashboard-categories" id="dashboardCategories">
+                    <button type="button" class="active" data-category="all">All</button>
+                    <button type="button" data-category="Technology">Technology</button>
+                    <button type="button" data-category="AI">AI</button>
+                    <button type="button" data-category="Workshop">Workshop</button>
+                    <button type="button" data-category="Hackathon">Hackathon</button>
+                    <button type="button" data-category="Conference">Conference</button>
+                    <button type="button" data-category="Cultural">Cultural</button>
+                    <button type="button" data-category="Business">Business</button>
+                </div>
+
+                <div class="event-container" id="eventContainer">
+                    <p id="eventLoading">Loading events...</p>
+                </div>
+
+            </section>
+
+            <!-- LOWER GRID -->
+            <div class="bottom-grid">
+
+                <!-- ACTIVITY SCORE -->
+                <section class="activity-section activity-score-section">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-label">YOUR PROGRESS</span>
+                            <h2>My Activity Score</h2>
+                            <p>
+                                Track your activity on Alanz Creation.
+                            </p>
+                        </div>
+
+                        <span class="activity-badge">
+                            MEMBER SCORE
+                        </span>
+                    </div>
+
+                    <div
+                        class="activity-score-content"
+                        id="activityScoreContent">
+                        <div class="score-loading">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <p>Calculating your activity...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PROFILE CARD -->
+                <aside class="profile-card">
+                    <div class="profile-cover">
+                        <span>MEMBER PROFILE</span>
+                    </div>
+
+                    <img
+                        id="profileCardImage"
+                        src="assets/images/profile.png"
+                        alt="Profile">
+
+                    <h2 id="profileCardName">User</h2>
+                    <p>Alanz Creation Member</p>
+
+                    <div class="profile-divider"></div>
+
+                    <div class="profile-info">
+                        <div>
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Event Organizer & Member</span>
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Account Dashboard</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="edit-btn" id="editProfileBtn">
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Profile
+                    </button>
+                </aside>
+
+            </div>
+
+            <!-- SEAT AVAILABILITY MONITOR -->
+            <section class="seat-monitor-section">
+
+                <div class="section-title">
+                    <div>
+                        <span class="section-label">
+                            EVENT MANAGEMENT
+                        </span>
+
+                        <h2>
+                            <i class="fa-solid fa-ticket"></i>
+                            Seat Availability Monitor
+                        </h2>
+
+                        <p>
+                            Choose an event to check ticket availability.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="seat-monitor-card">
+                    <label for="seatEventSelect">
+                        Select Event
+                    </label>
+
+                    <select id="seatEventSelect">
+                        <option value="">
+                            Loading events...
+                        </option>
+                    </select>
+
+                    <div id="seatAvailabilityResult">
+                        <div class="seat-empty">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <p>
+                                Select an event to view seat availability.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- LATEST COMMUNITY POSTS -->
+            <section class="community">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">COMMUNITY</span>
+                        <h2>Recent Community Posts</h2>
+                    </div>
+
+                    <button type="button" class="view-all-btn" id="viewCommunityBtn">
+                        Open Feed
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div id="dashboardCommunityFeed">
+                    <p>Loading community posts...</p>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer>
+                <div class="footer-social">
+                    <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    <i class="fab fa-github" aria-hidden="true"></i>
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                    <i class="fab fa-x-twitter" aria-hidden="true"></i>
+                </div>
+
+                <p>
+                    © 2026 Alanz Creation. All rights reserved.
+                </p>
+
+                <span>
+                    Designed for better event experiences.
+                </span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- EVENT DETAILS MODAL -->
+    <div class="event-modal-overlay" id="eventDetailModal" hidden>
+        <div class="event-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+            <button type="button" class="modal-close-btn" id="closeEventModalBtn" aria-label="Close event details">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="modalEventImage" src="assets/images/event-banner.png" alt="Event image">
+            <div class="event-modal-body">
+                <span class="event-category-pill" id="modalEventCategory">Category</span>
+                <h2 id="modalEventTitle">Event Title</h2>
+                <div class="modal-meta-grid">
+                    <p><i class="fa-regular fa-calendar"></i> <span id="modalEventDate">-</span></p>
+                    <p><i class="fa-regular fa-clock"></i> <span id="modalEventTime">-</span></p>
+                    <p><i class="fa-solid fa-location-dot"></i> <span id="modalEventVenue">-</span></p>
+                    <p><i class="fa-solid fa-indian-rupee-sign"></i> <span id="modalEventPrice">-</span></p>
+                    <p><i class="fa-solid fa-chair"></i> <span id="modalEventSeats">-</span></p>
+                    <p><i class="fa-solid fa-square-parking"></i> <span id="modalEventParking">-</span></p>
+                    <p><i class="fa-solid fa-user-tie"></i> <span id="modalEventOrganizer">-</span></p>
+                </div>
+                <p class="modal-description" id="modalEventDescription"></p>
+                <div class="modal-actions">
+                    <a id="modalEventMapLink" href="#" target="_blank" rel="noopener noreferrer" class="secondary-btn" hidden>
+                        <i class="fa-solid fa-map-location-dot"></i> Open Map
+                    </a>
+                    <button type="button" class="primary-btn" id="modalBookBtn">
+                        <i class="fa-solid fa-ticket"></i> Book Ticket
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTHENTICATION + PROFILE GUARD -->
+    <script type="module" src="profile-guard.js"></script>
+
+    <!-- DASHBOARD FUNCTIONALITY -->
+    <script type="module" src="dashboard.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alanz Creation | Analytics</title>
+
+    <script src="theme.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="analytics.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <h2>Alanz <span>Analytics</span></h2>
+
+        </div>
+
+        <button id="backBtn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Dashboard
+
+        </button>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>📊 Event Analytics</h1>
+
+        <p>Track your event performance in real time.</p>
+
+    </section>
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+        <div class="card">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <h2 id="totalEvents">0</h2>
+
+            <p>Total Events</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-ticket"></i>
+
+            <h2 id="totalBookings">0</h2>
+
+            <p>Total Bookings</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h2 id="totalUsers">0</h2>
+
+            <p>Community Posts</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+            <h2 id="totalRevenue">₹0</h2>
+
+            <p>Estimated Revenue</p>
+
+        </div>
+
+    </section>
+
+    <!-- RECENT EVENTS -->
+
+    <section class="table-section">
+
+        <h2>Recent Events</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Event</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Seats Sold</th>
+                    <th>Price</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="eventTable">
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <script type="module" src="analytics.js"></script>
+
+</body>
+
+</html>

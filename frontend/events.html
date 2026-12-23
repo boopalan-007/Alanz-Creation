@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alanz Creation | Events</title>
+
+    <script src="theme.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="events.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="background" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <i class="fa-solid fa-cube"></i>
+            <div>
+                <h2>Alanz <span>Creation</span></h2>
+                <p>AI Event Platform</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="events.html" class="active">
+                <i class="fa-solid fa-calendar-days"></i>
+                Events
+            </a>
+
+            <a href="booking.html">
+                <i class="fa-solid fa-ticket"></i>
+                Bookings
+            </a>
+
+            <a href="create-event.html">
+                <i class="fa-solid fa-plus"></i>
+                Create Event
+            </a>
+
+            <a href="assistant.html">
+                <i class="fa-solid fa-robot"></i>
+                AI Assistant
+            </a>
+        </nav>
+
+        <div class="profile">
+            <img id="headerProfileImg" src="assets/images/profile.png" alt="Profile" title="View Profile">
+        </div>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-left">
+            <span class="badge">
+                🚀 AI Powered Events
+            </span>
+
+            <h1>
+                Discover
+                <span>Amazing Events</span>
+                Around You
+            </h1>
+
+            <p>
+                Explore technology events,
+                hackathons, workshops,
+                AI conferences and
+                community programs.
+            </p>
+
+            <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input
+                    id="searchEvent"
+                    type="text"
+                    placeholder="Search events by title, venue, or category...">
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="assets/images/event-banner.png"
+                alt="Events">
+        </div>
+
+    </section>
+
+    <!-- CATEGORY FILTER -->
+    <section class="categories">
+        <button type="button" class="active" data-category="all">🔥 All</button>
+        <button type="button" data-category="Technology">💻 Technology</button>
+        <button type="button" data-category="AI">🤖 AI Events</button>
+        <button type="button" data-category="Hackathon">🏆 Hackathon</button>
+        <button type="button" data-category="Workshop">🎤 Workshop</button>
+        <button type="button" data-category="Conference">🏛 Conference</button>
+        <button type="button" data-category="Cultural">🎭 Cultural</button>
+        <button type="button" data-category="Business">💼 Business</button>
+    </section>
+
+    <!-- UPCOMING EVENTS -->
+    <section class="events-section">
+
+        <div class="section-header">
+            <div>
+                <h2>🔥 Upcoming Events</h2>
+                <p>Explore active events open for booking</p>
+            </div>
+            <a href="create-event.html" class="create-link-btn">
+                <i class="fa-solid fa-plus"></i>
+                Host Event
+            </a>
+        </div>
+
+        <div class="events-grid" id="eventContainer">
+            <p>Loading events...</p>
+        </div>
+
+    </section>
+
+    <!-- ATTENDED EVENTS -->
+    <section class="events-section">
+
+        <div class="section-header">
+            <div>
+                <h2>🎟 Attended Events</h2>
+                <p>Your booked events that have already started or completed</p>
+            </div>
+        </div>
+
+        <div class="events-grid" id="attendedEventsContainer">
+            <p>No attended events yet.</p>
+        </div>
+
+    </section>
+
+    <!-- WHY JOIN -->
+    <section class="features">
+
+        <div class="feature-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <h3>Live Location</h3>
+            <p>Find events near your location.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-robot"></i>
+            <h3>AI Recommendation</h3>
+            <p>AI suggests events based on interest.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-ticket"></i>
+            <h3>Easy Booking</h3>
+            <p>Book tickets instantly.</p>
+        </div>
+
+    </section>
+
+    <!-- EVENT DETAILS MODAL -->
+    <div class="event-modal-overlay" id="eventDetailModal" hidden>
+        <div class="event-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+            <button type="button" class="modal-close-btn" id="closeEventModalBtn" aria-label="Close event details">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="modalEventImage" src="assets/images/event-banner.png" alt="Event image">
+            <div class="event-modal-body">
+                <span class="event-category-pill" id="modalEventCategory">Category</span>
+                <h2 id="modalEventTitle">Event Title</h2>
+                <div class="modal-meta-grid">
+                    <p><i class="fa-regular fa-calendar"></i> <span id="modalEventDate">-</span></p>
+                    <p><i class="fa-regular fa-clock"></i> <span id="modalEventTime">-</span></p>
+                    <p><i class="fa-solid fa-location-dot"></i> <span id="modalEventVenue">-</span></p>
+                    <p><i class="fa-solid fa-indian-rupee-sign"></i> <span id="modalEventPrice">-</span></p>
+                    <p><i class="fa-solid fa-chair"></i> <span id="modalEventSeats">-</span></p>
+                    <p><i class="fa-solid fa-square-parking"></i> <span id="modalEventParking">-</span></p>
+                    <p><i class="fa-solid fa-user-tie"></i> <span id="modalEventOrganizer">-</span></p>
+                </div>
+                <p class="modal-description" id="modalEventDescription"></p>
+                <div class="modal-actions">
+                    <a id="modalEventMapLink" href="#" target="_blank" rel="noopener noreferrer" class="secondary-link" hidden>
+                        <i class="fa-solid fa-map-location-dot"></i> Open Map
+                    </a>
+                    <button type="button" class="book-btn" id="modalBookBtn">
+                        <i class="fa-solid fa-ticket"></i> Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>Alanz Creation</h2>
+        <p>AI Powered Event Management Platform</p>
+
+        <div class="social">
+            <i class="fab fa-linkedin" aria-hidden="true"></i>
+            <i class="fab fa-github" aria-hidden="true"></i>
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+            <i class="fab fa-x-twitter" aria-hidden="true"></i>
+        </div>
+
+        <p>© 2026 Alanz Creation</p>
+    </footer>
+
+    <script type="module" src="events.js"></script>
+
+</body>
+</html>
