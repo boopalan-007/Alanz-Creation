@@ -39,7 +39,6 @@ const phoneInput = document.getElementById("phoneInput");
 const cityInput = document.getElementById("cityInput");
 
 const saveBtn = document.getElementById("saveBtn");
-const backBtn = document.getElementById("backBtn");
 const onboardingBanner = document.getElementById("onboardingBanner");
 const profileStatus = document.getElementById("profileStatus");
 
@@ -60,6 +59,15 @@ function showStatus(message, type = "info") {
     profileStatus.textContent = message;
     profileStatus.className = `status-banner ${type}`;
     profileStatus.hidden = false;
+}
+
+function syncSaveButtonLabel() {
+    if (!saveBtn) return;
+    if (!isProfileCompleted) {
+        saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save and Go Dashboard';
+    } else {
+        saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Profile';
+    }
 }
 
 profileImage.addEventListener("error", () => {
@@ -104,6 +112,7 @@ onAuthStateChanged(auth, async (user) => {
         if (onboardingBanner) {
             onboardingBanner.hidden = isProfileCompleted;
         }
+        syncSaveButtonLabel();
     } catch (error) {
         console.error("Profile loading error:", error);
         showStatus("Unable to load profile details. Please refresh.", "error");
@@ -141,7 +150,7 @@ photoInput.addEventListener("change", (event) => {
 
     previewObjectURL = URL.createObjectURL(file);
     profileImage.src = previewObjectURL;
-    showStatus("Photo selected. Click Save Profile to upload and save.", "info");
+    showStatus("Photo selected. Click Save to upload and save.", "info");
 });
 
 // Upload image (Cloudinary primary, Firebase Storage fallback)
@@ -196,6 +205,7 @@ saveBtn.addEventListener("click", async () => {
     const name = nameInput.value.trim();
     const phone = phoneInput.value.trim();
     const city = cityInput.value.trim();
+    const shouldRedirect = !isProfileCompleted;
 
     showStatus("");
 
@@ -215,7 +225,7 @@ saveBtn.addEventListener("click", async () => {
     }
 
     saveBtn.disabled = true;
-    saveBtn.textContent = "Saving...";
+    saveBtn.textContent = shouldRedirect ? "Saving & opening dashboard..." : "Saving...";
 
     try {
         let photoURL = currentPhotoURL;
@@ -263,6 +273,13 @@ saveBtn.addEventListener("click", async () => {
         if (onboardingBanner) {
             onboardingBanner.hidden = true;
         }
+        syncSaveButtonLabel();
+
+        if (shouldRedirect) {
+            showStatus("Profile saved! Opening dashboard...", "success");
+            window.location.replace("dashboard.html");
+            return;
+        }
 
         showStatus("Profile updated successfully!", "success");
     } catch (error) {
@@ -270,15 +287,6 @@ saveBtn.addEventListener("click", async () => {
         showStatus("Profile update failed: " + error.message, "error");
     } finally {
         saveBtn.disabled = false;
-        saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Profile';
+        syncSaveButtonLabel();
     }
-});
-
-// Back to dashboard
-backBtn.addEventListener("click", () => {
-    if (!isProfileCompleted) {
-        showStatus("Please save your completed profile first before opening the dashboard.", "error");
-        return;
-    }
-    window.location.href = "dashboard.html";
 });
