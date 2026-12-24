@@ -36,8 +36,8 @@ body {
     overflow: hidden;
     pointer-events: none;
     background:
-        radial-gradient(circle at 18% 15%, rgba(0, 217, 255, 0.22), transparent 36%),
-        radial-gradient(circle at 82% 80%, rgba(8, 124, 255, 0.24), transparent 38%),
+        radial-gradient(circle at 18% 15%, rgba(129, 140, 248, 0.22), transparent 36%),
+        radial-gradient(circle at 82% 80%, rgba(99, 102, 241, 0.24), transparent 38%),
         linear-gradient(135deg, #050816 0%, #0b132b 55%, #071024 100%);
 }
 
@@ -46,7 +46,7 @@ body {
     width: 260px;
     height: 260px;
     border-radius: 50%;
-    background: #00d9ff;
+    background: #818cf8;
     filter: blur(110px);
     opacity: 0.2;
     animation: auraFloat 12s infinite alternate ease-in-out;
@@ -60,7 +60,7 @@ body {
 .bg-aura span:nth-child(2) {
     bottom: 10%;
     right: 12%;
-    background: #087cff;
+    background: #6366f1;
     animation-delay: 2s;
 }
 

@@ -12,6 +12,11 @@ body {
     min-height: 100vh;
 }
 
+body.light-mode {
+    background: #f4f6fb;
+    color: #0f172a;
+}
+
 button, select {
     font: inherit;
 }

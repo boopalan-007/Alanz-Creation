@@ -10,14 +10,26 @@
 }
 
 :root {
-    --primary: #00d9ff;
-    --secondary: #087cff;
+    --primary: #818cf8;
+    --secondary: #6366f1;
     --bg: #070d1d;
     --card: rgba(17, 27, 47, 0.9);
     --input-bg: rgba(11, 20, 38, 0.85);
     --border: rgba(255, 255, 255, 0.1);
     --text: #f8fafc;
     --muted: #94a3b8;
+}
+
+html.light-mode,
+body.light-mode {
+    --primary: #4f46e5;
+    --secondary: #7c3aed;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --input-bg: #f8fafc;
+    --border: rgba(15, 23, 42, 0.09);
+    --text: #0f172a;
+    --muted: #64748b;
 }
 
 body {

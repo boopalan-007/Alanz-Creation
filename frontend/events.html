@@ -134,10 +134,29 @@
                 <h2>🔥 Upcoming Events</h2>
                 <p>Explore active events open for booking</p>
             </div>
-            <a href="create-event.html" class="create-link-btn">
-                <i class="fa-solid fa-plus"></i>
-                Host Event
-            </a>
+            <div class="filter-sort-bar">
+                <select id="priceFilter" aria-label="Filter by price">
+                    <option value="all">All Prices</option>
+                    <option value="free">Free Only</option>
+                    <option value="paid">Paid Only</option>
+                </select>
+                <select id="availabilityFilter" aria-label="Filter by availability">
+                    <option value="all">All Seats</option>
+                    <option value="available">Available Only</option>
+                </select>
+                <select id="sortEvents" aria-label="Sort events">
+                    <option value="date-asc">Sort: Date (Soonest)</option>
+                    <option value="date-desc">Sort: Date (Latest)</option>
+                    <option value="price-asc">Sort: Price (Low → High)</option>
+                    <option value="price-desc">Sort: Price (High → Low)</option>
+                    <option value="name-asc">Sort: Name (A–Z)</option>
+                    <option value="seats-desc">Sort: Most Seats</option>
+                </select>
+                <a href="create-event.html" class="create-link-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Host Event
+                </a>
+            </div>
         </div>
 
         <div class="events-grid" id="eventContainer">

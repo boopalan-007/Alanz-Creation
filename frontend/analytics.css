@@ -15,6 +15,17 @@ body{
     min-height:100vh;
 }
 
+body.light-mode{
+    background:#f4f6fb;
+    color:#0f172a;
+}
+
+body.light-mode .header{
+    background:rgba(255,255,255,0.92);
+    border-bottom:1px solid rgba(15,23,42,0.08);
+    box-shadow:0 4px 16px rgba(15,23,42,0.05);
+}
+
 /* =======================================
    HEADER
 ======================================= */

@@ -347,6 +347,30 @@ function matchesCategory(event) {
     return cat === selectedCategory.toLowerCase();
 }
 
+function sortDashboardEvents(list) {
+    const sortMode = document.getElementById("dashboardSortEvents")?.value || "date-asc";
+    return [...list].sort((a, b) => {
+        if (sortMode === "date-desc") {
+            return (b.date || "").localeCompare(a.date || "");
+        }
+        if (sortMode === "price-asc") {
+            return (Number(a.price) || 0) - (Number(b.price) || 0);
+        }
+        if (sortMode === "price-desc") {
+            return (Number(b.price) || 0) - (Number(a.price) || 0);
+        }
+        if (sortMode === "name-asc") {
+            return (a.title || "").localeCompare(b.title || "");
+        }
+        if (sortMode === "seats-desc") {
+            const seatsA = getEventSeatStats(a, allBookings).availableSeats;
+            const seatsB = getEventSeatStats(b, allBookings).availableSeats;
+            return seatsB - seatsA;
+        }
+        return (a.date || "").localeCompare(b.date || "");
+    });
+}
+
 function updateAndDisplayEvents() {
     allEvents = rawEvents
         .filter((event) => {
@@ -356,9 +380,21 @@ function updateAndDisplayEvents() {
         .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
 
     const queryText = (searchInput?.value || "").toLowerCase().trim();
+    const priceMode = document.getElementById("dashboardPriceFilter")?.value || "all";
+    const availMode = document.getElementById("dashboardAvailabilityFilter")?.value || "all";
 
     const filtered = allEvents.filter((event) => {
         if (!matchesCategory(event)) return false;
+
+        const price = Number(event.price) || 0;
+        if (priceMode === "free" && price !== 0) return false;
+        if (priceMode === "paid" && price <= 0) return false;
+
+        if (availMode === "available") {
+            const stats = getEventSeatStats(event, allBookings);
+            if (stats.availableSeats <= 0) return false;
+        }
+
         if (!queryText) return true;
 
         return (
@@ -368,9 +404,13 @@ function updateAndDisplayEvents() {
         );
     });
 
-    displayEvents(filtered);
+    displayEvents(sortDashboardEvents(filtered));
     renderNotifications();
 }
+
+["dashboardPriceFilter", "dashboardAvailabilityFilter", "dashboardSortEvents"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", updateAndDisplayEvents);
+});
 
 function displayEvents(events) {
     if (!eventContainer) return;

@@ -230,13 +230,7 @@
                     </div>
                 </div>
 
-                <div class="hero-right">
-                    <img
-                        src="assets/images/alanz-hero.png"
-                        alt="Event management">
-                </div>
-
-                <div class="hero-decoration"></div>
+                <div class="hero-decoration" aria-hidden="true"></div>
 
             </section>
 
@@ -351,10 +345,29 @@
                         </p>
                     </div>
 
-                    <button type="button" class="view-all-btn" id="viewAllEventsBtn">
-                        View All
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
+                    <div class="dashboard-filter-sort">
+                        <select id="dashboardPriceFilter" aria-label="Filter by price">
+                            <option value="all">All Prices</option>
+                            <option value="free">Free Only</option>
+                            <option value="paid">Paid Only</option>
+                        </select>
+                        <select id="dashboardAvailabilityFilter" aria-label="Filter by availability">
+                            <option value="all">All Seats</option>
+                            <option value="available">Available Only</option>
+                        </select>
+                        <select id="dashboardSortEvents" aria-label="Sort events">
+                            <option value="date-asc">Sort: Date (Soonest)</option>
+                            <option value="date-desc">Sort: Date (Latest)</option>
+                            <option value="price-asc">Sort: Price (Low → High)</option>
+                            <option value="price-desc">Sort: Price (High → Low)</option>
+                            <option value="name-asc">Sort: Name (A–Z)</option>
+                            <option value="seats-desc">Sort: Most Seats</option>
+                        </select>
+                        <button type="button" class="view-all-btn" id="viewAllEventsBtn">
+                            View All
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="dashboard-categories" id="dashboardCategories">

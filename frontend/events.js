@@ -30,6 +30,9 @@ import { syncUserPreferences } from "./user-preferences.js";
 const eventContainer = document.getElementById("eventContainer");
 const attendedEventsContainer = document.getElementById("attendedEventsContainer");
 const searchInput = document.getElementById("searchEvent");
+const priceFilter = document.getElementById("priceFilter");
+const availabilityFilter = document.getElementById("availabilityFilter");
+const sortEventsSelect = document.getElementById("sortEvents");
 const categoryButtons = document.querySelectorAll(".categories button");
 const headerProfileImg = document.getElementById("headerProfileImg");
 
@@ -197,22 +200,55 @@ async function loadEvents() {
 // RENDER BOTH SECTIONS
 // =======================================
 
+function sortEventsList(list) {
+    const mode = sortEventsSelect?.value || "date-asc";
+    return [...list].sort((a, b) => {
+        if (mode === "date-desc") {
+            return (b.date || "").localeCompare(a.date || "");
+        }
+        if (mode === "price-asc") {
+            return (Number(a.price) || 0) - (Number(b.price) || 0);
+        }
+        if (mode === "price-desc") {
+            return (Number(b.price) || 0) - (Number(a.price) || 0);
+        }
+        if (mode === "name-asc") {
+            return (a.title || "").localeCompare(b.title || "");
+        }
+        if (mode === "seats-desc") {
+            const seatsA = getEventSeatStats(a, allBookings).availableSeats;
+            const seatsB = getEventSeatStats(b, allBookings).availableSeats;
+            return seatsB - seatsA;
+        }
+        return (a.date || "").localeCompare(b.date || "");
+    });
+}
+
 function renderSections() {
     if (!currentUser) return;
 
     const searchText = (searchInput?.value || "").toLowerCase().trim();
+    const priceMode = priceFilter?.value || "all";
+    const availMode = availabilityFilter?.value || "all";
 
-    const upcomingEvents = allEvents
-        .filter((event) => {
-            const status = String(event.status || "active").toLowerCase();
-            return (
-                status === "active" &&
-                !isEventExpired(event) &&
-                matchesCategory(event) &&
-                matchesSearch(event, searchText)
-            );
-        })
-        .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+    const filteredUpcoming = allEvents.filter((event) => {
+        const status = String(event.status || "active").toLowerCase();
+        if (status !== "active" || isEventExpired(event)) return false;
+        if (!matchesCategory(event) || !matchesSearch(event, searchText)) return false;
+
+        const price = Number(event.price) || 0;
+        if (priceMode === "free" && price !== 0) return false;
+        if (priceMode === "paid" && price <= 0) return false;
+
+        if (availMode === "available") {
+            const stats = getEventSeatStats(event, allBookings);
+            if (stats.availableSeats <= 0) return false;
+        }
+
+        return true;
+    });
+
+    const upcomingEvents = sortEventsList(filteredUpcoming);
 
     const myBookings = allBookings.filter(
         (booking) =>
@@ -376,6 +412,9 @@ categoryButtons.forEach((button) => {
 });
 
 searchInput?.addEventListener("input", renderSections);
+priceFilter?.addEventListener("change", renderSections);
+availabilityFilter?.addEventListener("change", renderSections);
+sortEventsSelect?.addEventListener("change", renderSections);
 
 // =======================================
 // AUTHENTICATION

@@ -24,7 +24,11 @@
             return true;
         }
 
-        // Default theme across Alanz Creation: Dark Mode
+        // Default to system theme preference (dark or light)
+        if (window.matchMedia) {
+            return window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+
         return true;
     }
 
@@ -81,5 +85,19 @@
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", applyGlobalTheme);
+    }
+
+    if (window.matchMedia) {
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        const handleSystemChange = () => {
+            if (!localStorage.getItem(STORAGE_KEY)) {
+                applyGlobalTheme();
+            }
+        };
+        if (typeof mediaQuery.addEventListener === "function") {
+            mediaQuery.addEventListener("change", handleSystemChange);
+        } else if (typeof mediaQuery.addListener === "function") {
+            mediaQuery.addListener(handleSystemChange);
+        }
     }
 })();

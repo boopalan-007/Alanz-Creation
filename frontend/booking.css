@@ -2,13 +2,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-    --primary: #00d4ff;
-    --secondary: #1685ff;
+    --primary: #818cf8;
+    --secondary: #6366f1;
     --bg: #070b18;
     --card: rgba(17, 25, 48, 0.88);
     --text: #f3f7ff;
     --muted: #9ba9c2;
     --border: rgba(255, 255, 255, 0.09);
+}
+
+html.light-mode,
+body.light-mode {
+    --primary: #4f46e5;
+    --secondary: #7c3aed;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: rgba(15, 23, 42, 0.08);
 }
 
 * {
@@ -868,4 +879,21 @@ body.light-mode .footer {
     .history-section {
         width: 92%;
     }
+}
+
+.history-btn.primary {
+    background: linear-gradient(120deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.55);
+}
+
+.history-btn.primary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+body.light-mode .history-btn.primary {
+    background: linear-gradient(120deg, #4f46e5, #6d28d9);
+    color: #ffffff;
 }

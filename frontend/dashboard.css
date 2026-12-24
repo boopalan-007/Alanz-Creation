@@ -11,8 +11,8 @@
 }
 
 :root {
-    --primary: #00eaff;
-    --blue: #087cff;
+    --primary: #818cf8;
+    --blue: #6366f1;
     --purple: #a855f7;
     --green: #22c55e;
     --orange: #f59e0b;
@@ -21,6 +21,44 @@
     --border: rgba(255,255,255,.10);
     --muted: #9ca9bd;
     --text: #ffffff;
+}
+
+html.light-mode,
+body.light-mode {
+    --primary: #4f46e5;
+    --blue: #6366f1;
+    --purple: #7c3aed;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --border: rgba(15, 23, 42, 0.08);
+    --muted: #64748b;
+    --text: #0f172a;
+}
+
+body.light-mode {
+    background:
+        radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 88%, rgba(124, 58, 237, 0.06), transparent 36%),
+        #f4f6fb;
+}
+
+body.light-mode .sidebar {
+    background: rgba(255, 255, 255, 0.94);
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.04);
+}
+
+body.light-mode .nav-item.active {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+}
+
+body.light-mode .stat-card,
+body.light-mode .card,
+body.light-mode .event-card,
+body.light-mode .hero-banner {
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 body {
@@ -389,7 +427,7 @@ button {
 }
 
 /* ==========================================
-   HERO - IMAGE OVERLAY DESIGN
+   HERO - CLEAN IMAGE (NO OVERLAY)
 ========================================== */
 
 .hero {
@@ -401,24 +439,14 @@ button {
     min-height: 370px;
     padding: 40px;
     margin-bottom: 28px;
-    border: 1px solid rgba(0,234,255,.18);
+    border: 1px solid var(--accent-border);
     border-radius: 25px;
-
-    background-color: #050816;
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(5,8,22,.98) 0%,
-            rgba(5,8,22,.88) 35%,
-            rgba(5,8,22,.48) 65%,
-            rgba(5,8,22,.12) 100%
-        ),
-        url("assets/images/alanz-hero.png");
-
+    box-shadow: var(--shadow-card);
+    background-color: var(--surface);
+    background-image: url("assets/images/alanz-hero.png");
     background-size: cover;
     background-position: center right;
     background-repeat: no-repeat;
-    backdrop-filter: blur(20px);
 }
 
 .hero-content {
@@ -426,6 +454,11 @@ button {
     z-index: 2;
     width: 65%;
     max-width: 620px;
+    padding: 24px 28px;
+    border-radius: 20px;
+    background: rgba(9, 13, 22, 0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(199, 210, 254, 0.22);
 }
 
 .tag {
@@ -433,9 +466,9 @@ button {
     gap: 8px;
     align-items: center;
     padding: 8px 14px;
-    border: 1px solid rgba(0,234,255,.3);
-    background: rgba(0,234,255,.08);
-    color: var(--primary);
+    border: 1px solid rgba(199, 210, 254, 0.35);
+    background: rgba(99, 102, 241, 0.22);
+    color: #e0e7ff;
     border-radius: 30px;
     font-size: 10px;
     font-weight: 700;
@@ -445,21 +478,22 @@ button {
 .hero h1 {
     font-size: clamp(30px, 4vw, 43px);
     line-height: 1.25;
-    margin: 20px 0 12px;
+    margin: 18px 0 12px;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
 }
 
 .hero h1 span {
-    color: var(--primary);
+    color: #a5b4fc;
 }
 
 .hero p {
     max-width: 500px;
-    color: #b6c4d7;
+    color: #e2e8f0;
     font-size: 13px;
-    line-height: 1.9;
+    line-height: 1.85;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
-
-/* Old separate image is hidden */
 
 .hero-right {
     display: none;
@@ -470,11 +504,21 @@ button {
     z-index: 1;
     width: 240px;
     height: 240px;
-    border: 1px solid rgba(0,234,255,.13);
+    border: 1px solid rgba(129, 140, 248, 0.16);
     border-radius: 50%;
     right: 10%;
     top: 15%;
     pointer-events: none;
+}
+
+body.light-mode .hero {
+    background-color: var(--surface);
+    background-image: url("assets/images/alanz-hero.png");
+}
+
+body.light-mode .hero-content {
+    background: rgba(15, 23, 42, 0.78);
+    border-color: rgba(255, 255, 255, 0.24);
 }
 
 /* HERO BUTTONS */
@@ -656,6 +700,7 @@ button {
 }
 
 /* EVENTS */
+
 
 .events-section {
     margin-bottom: 38px;
@@ -1871,4 +1916,71 @@ body.light-mode {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
+}
+
+
+/* ==========================================
+   DASHBOARD FILTER & SORT CONTROLS
+========================================== */
+.dashboard-filter-sort {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-filter-sort select {
+    padding: 9px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-filter-sort select:focus,
+.dashboard-filter-sort select:hover {
+    border-color: var(--primary);
+}
+
+body.light-mode .dashboard-filter-sort select {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-categories button {
+    padding: 8px 16px;
+    border-radius: 25px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.dashboard-categories button:hover {
+    color: var(--text);
+    border-color: var(--primary);
+    background: var(--accent-soft);
+}
+
+.dashboard-categories button.active {
+    background: linear-gradient(120deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.55);
+}
+
+body.light-mode .dashboard-categories button.active {
+    background: linear-gradient(120deg, #4f46e5, #6d28d9);
+    color: #ffffff;
 }

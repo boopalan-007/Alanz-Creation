@@ -12,14 +12,31 @@
 }
 
 :root {
-    --primary: #00eaff;
-    --blue: #087cff;
+    --primary: #818cf8;
+    --blue: #6366f1;
     --purple: #a855f7;
     --bg: #050816;
     --card: rgba(255,255,255,.065);
     --border: rgba(255,255,255,.10);
     --muted: #9ca9bd;
     --text: #ffffff;
+}
+
+html.light-mode,
+body.light-mode {
+    --primary: #4f46e5;
+    --blue: #6366f1;
+    --purple: #7c3aed;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --border: rgba(15, 23, 42, 0.08);
+    --muted: #64748b;
+    --text: #0f172a;
+}
+
+body.light-mode .event-card,
+body.light-mode .filter-bar {
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 html {
@@ -1094,4 +1111,41 @@ body.light-mode footer {
     html {
         scroll-behavior: auto;
     }
+}
+
+
+/* ==========================================
+   FILTER & SORT BAR
+========================================== */
+.filter-sort-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-sort-bar select {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-sort-bar select:focus,
+.filter-sort-bar select:hover {
+    border-color: var(--primary);
+}
+
+body.light-mode .filter-sort-bar select {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
