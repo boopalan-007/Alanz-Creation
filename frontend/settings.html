@@ -61,15 +61,26 @@
 
         <div class="setting-card">
             <div class="setting-info">
-                <h2>🌍 Language</h2>
-                <p>Preferred Assistant & Platform Language</p>
+                <h2>📥 Auto-Download Ticket</h2>
+                <p>Automatically download ticket & QR receipt after payment</p>
             </div>
 
-            <select id="language" aria-label="Select Language">
-                <option value="English">English</option>
-                <option value="Tamil">Tamil</option>
-                <option value="Hindi">Hindi</option>
-            </select>
+            <label class="switch" aria-label="Toggle Auto-Download Ticket">
+                <input type="checkbox" id="autoDownloadToggle" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-card">
+            <div class="setting-info">
+                <h2>🔳 High-Contrast QR</h2>
+                <p>Boost QR contrast & background for faster venue scanning</p>
+            </div>
+
+            <label class="switch" aria-label="Toggle High-Contrast QR">
+                <input type="checkbox" id="highContrastQrToggle">
+                <span class="slider"></span>
+            </label>
         </div>
 
         <div class="setting-card save-card">

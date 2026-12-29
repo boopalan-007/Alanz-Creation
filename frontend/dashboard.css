@@ -1984,3 +1984,12 @@ body.light-mode .dashboard-categories button.active {
     background: linear-gradient(120deg, #4f46e5, #6d28d9);
     color: #ffffff;
 }
+.topbar-history-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}

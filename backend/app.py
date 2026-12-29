@@ -43,6 +43,15 @@ def get_cashfree_headers():
     }
 
 
+def safe_json(res):
+    """Safely parse JSON from Cashfree responses without raising JSONDecodeError."""
+    try:
+        data = res.json()
+        return data if isinstance(data, dict) else {}
+    except ValueError:
+        return {"message": (res.text or "")[:300] or f"Non-JSON response (HTTP {res.status_code})"}
+
+
 def get_working_model():
     """Auto-detect an active text chat model from Groq API."""
     global _cached_model
@@ -173,7 +182,7 @@ def create_cashfree_order():
             headers=get_cashfree_headers(),
             timeout=15,
         )
-        res_data = res.json()
+        res_data = safe_json(res)
         if res.status_code not in (200, 201):
             return jsonify({
                 "error": res_data.get("message", "Order creation failed"),
@@ -202,7 +211,7 @@ def verify_cashfree_order(order_id):
             headers=get_cashfree_headers(),
             timeout=15,
         )
-        res_data = res.json()
+        res_data = safe_json(res)
         if res.status_code != 200:
             return jsonify({
                 "error": res_data.get("message", "Verification failed")

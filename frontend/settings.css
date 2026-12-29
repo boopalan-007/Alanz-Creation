@@ -202,22 +202,15 @@ body {
     outline: 3px solid rgba(0, 217, 255, 0.5);
 }
 
-/* LANGUAGE SELECT */
+/* HIGH-CONTRAST QR SUPPORT */
 
-#language {
-    min-width: 190px;
-    background: #0f1b33;
-    color: #ffffff;
-    border: 1px solid var(--border);
-    outline: none;
-    padding: 12px 16px;
+.qr-high-contrast,
+html.qr-high-contrast-mode #demoTicket img,
+html.qr-high-contrast-mode .qr-section img {
+    background: #ffffff;
+    padding: 12px;
     border-radius: 10px;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-#language:focus {
-    border-color: var(--primary);
+    filter: contrast(1.35) brightness(1.05);
 }
 
 /* LIGHT MODE */
@@ -259,12 +252,6 @@ body.light-mode .slider {
     background: #cbd5e1;
 }
 
-body.light-mode #language {
-    background: #f8fafc;
-    color: #172033;
-    border-color: rgba(23, 32, 51, 0.16);
-}
-
 body.light-mode #backBtn,
 body.light-mode #saveBtn {
     color: #ffffff;
@@ -285,7 +272,6 @@ body.light-mode #saveBtn {
         padding: 24px 20px;
     }
 
-    #language,
     #saveBtn {
         width: 100%;
         justify-content: center;

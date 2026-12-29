@@ -150,7 +150,10 @@ function formatAIMessage(text) {
 
 async function checkBackendHealth() {
     try {
-        const res = await fetch(HEALTH_URL, { method: "GET" });
+        const res = await fetch(HEALTH_URL, {
+            method: "GET",
+            cache: "no-store"
+        });
         if (!res.ok) throw new Error("Backend error");
         const data = await res.json();
 
@@ -183,8 +186,9 @@ async function loadUserProfile(user) {
     if (prefs) {
         currentUserName = prefs.name || currentUserName;
         currentUserPhoto = prefs.photoURL || currentUserPhoto;
-        currentUserLanguage = prefs.language || "English";
     }
+    currentUserLanguage =
+        document.documentElement.lang === "ta" ? "Tamil" : "English";
 }
 
 // =======================================
@@ -285,7 +289,7 @@ onAuthStateChanged(auth, async (user) => {
     await checkBackendHealth();
     chatHistory = [];
     showWelcomeScreen();
-    
+
     isSending = false;
     if (aiInput) aiInput.value = "";
     if (sendBtn) sendBtn.disabled = false;
@@ -601,8 +605,58 @@ function removeTyping() {
 }
 
 // =======================================
-// AI BACKEND CALL
+// AI BACKEND CALL (WITH COLD-START RETRY)
 // =======================================
+
+async function fetchChatWithRetry(payload) {
+    try {
+        await fetch(HEALTH_URL, { method: "GET", cache: "no-store" });
+    } catch (_) {
+        // Ignore warm-up failure; retry loop handles it
+    }
+
+    const maxAttempts = 2;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 70000);
+
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            });
+
+            if (
+                (response.status === 502 ||
+                    response.status === 503 ||
+                    response.status === 504) &&
+                attempt < maxAttempts
+            ) {
+                await new Promise((resolve) => setTimeout(resolve, 3000));
+                continue;
+            }
+
+            return response;
+        } catch (err) {
+            if (attempt < maxAttempts) {
+                await new Promise((resolve) => setTimeout(resolve, 3000));
+                continue;
+            }
+            if (err?.name === "AbortError") {
+                throw new Error(
+                    `Alanz AI backend at ${API_BASE} is waking up or timed out. Please retry in a few seconds.`
+                );
+            }
+            throw new Error(
+                `Cannot connect to Alanz AI backend at ${API_BASE}. Make sure Flask (backend/app.py) is running.`
+            );
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+}
 
 async function generateAIReply(message) {
     const { events, bookings } = await getEventsAndBookings();
@@ -616,34 +670,27 @@ async function generateAIReply(message) {
         };
     }
 
-    let response;
-    try {
-        response = await fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                message,
-                history: chatHistory.slice(-10),
-                events,
-                bookings,
-                language: currentUserLanguage
-            })
-        });
-    } catch {
-        throw new Error(
-            `Cannot connect to Alanz AI backend at ${API_BASE}. Make sure Flask (backend/app.py) is running.`
-        );
-    }
+    const response = await fetchChatWithRetry({
+        message,
+        history: chatHistory.slice(-10),
+        events,
+        bookings,
+        language: currentUserLanguage
+    });
 
     let data = {};
     try {
         data = await response.json();
     } catch {
-        throw new Error("Invalid response received from AI backend.");
+        throw new Error(
+            response.status === 502
+                ? "Alanz AI backend returned 502 Bad Gateway while restarting. Please retry."
+                : "Invalid response received from AI backend."
+        );
     }
 
     if (!response.ok || !data.success) {
-        throw new Error(data.error || "AI service error.");
+        throw new Error(data.error || `AI service error (HTTP ${response.status}).`);
     }
 
     if (!data.reply) {

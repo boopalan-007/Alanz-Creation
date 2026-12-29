@@ -39,6 +39,10 @@ const phoneInput = document.getElementById("phoneInput");
 const cityInput = document.getElementById("cityInput");
 
 const saveBtn = document.getElementById("saveBtn");
+const backBtn =
+    document.getElementById("dashboardBtn") ||
+    document.getElementById("backBtn") ||
+    document.querySelector('a[href*="dashboard.html"], button[data-nav="dashboard"]');
 const onboardingBanner = document.getElementById("onboardingBanner");
 const profileStatus = document.getElementById("profileStatus");
 
@@ -68,6 +72,33 @@ function syncSaveButtonLabel() {
     } else {
         saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Profile';
     }
+}
+
+function syncBackButton() {
+    if (!backBtn) return;
+
+    if (!isProfileCompleted) {
+        backBtn.hidden = true;
+        backBtn.style.display = "none";
+        return;
+    }
+
+    backBtn.hidden = false;
+    backBtn.style.display = "";
+    backBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i> Back';
+
+    if (backBtn.tagName === "A") {
+        backBtn.removeAttribute("href");
+    }
+
+    backBtn.onclick = (e) => {
+        e.preventDefault();
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = "dashboard.html";
+        }
+    };
 }
 
 profileImage.addEventListener("error", () => {
@@ -113,9 +144,11 @@ onAuthStateChanged(auth, async (user) => {
             onboardingBanner.hidden = isProfileCompleted;
         }
         syncSaveButtonLabel();
+        syncBackButton();
     } catch (error) {
         console.error("Profile loading error:", error);
         showStatus("Unable to load profile details. Please refresh.", "error");
+        syncBackButton();
     }
 });
 
@@ -274,6 +307,7 @@ saveBtn.addEventListener("click", async () => {
             onboardingBanner.hidden = true;
         }
         syncSaveButtonLabel();
+        syncBackButton();
 
         if (shouldRedirect) {
             showStatus("Profile saved! Opening dashboard...", "success");
@@ -288,5 +322,6 @@ saveBtn.addEventListener("click", async () => {
     } finally {
         saveBtn.disabled = false;
         syncSaveButtonLabel();
+        syncBackButton();
     }
 });

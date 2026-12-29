@@ -69,7 +69,7 @@
 
                 <li id="bookingBtn">
                     <i class="fa-solid fa-ticket"></i>
-                    <span>Bookings</span>
+                    <span>Book Events</span>
                 </li>
 
                 <li id="trackingBtn">
@@ -149,13 +149,16 @@
 
                 <div class="top-right">
 
-                    <div class="search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input
-                            id="searchInput"
-                            type="text"
-                            placeholder="Search events...">
-                    </div>
+                    <button
+                        href="booking-history.html"
+                        class="topbar-history-btn"
+                        id="bookingHistoryBtn"
+                        type="button"
+                        aria-label="Booking History"
+                        title="Booking History">
+                        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                        <span>History</span>
+                </button>
 
                     <div class="notification-wrapper">
                         <button
@@ -346,6 +349,13 @@
                     </div>
 
                     <div class="dashboard-filter-sort">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input
+                                id="searchInput"
+                                type="text"
+                                placeholder="Search events...">
+                        </div>
                         <select id="dashboardPriceFilter" aria-label="Filter by price">
                             <option value="all">All Prices</option>
                             <option value="free">Free Only</option>

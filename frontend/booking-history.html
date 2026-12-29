@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alanz Creation | Booking History</title>
+
+    <script src="theme.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="booking-history.css">
+</head>
+
+<body>
+    <div class="history-shell">
+        <header class="history-header">
+            <div>
+                <span class="history-label">YOUR RECORDS</span>
+                <h1>Event Booking History</h1>
+                <p>View past and upcoming tickets, payment status, and booking IDs.</p>
+            </div>
+
+            <div class="history-actions">
+                <a href="booking.html" class="secondary-btn">
+                    <i class="fa-solid fa-ticket"></i>
+                    Active Bookings
+                </a>
+                <a href="dashboard.html" class="primary-btn">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </div>
+        </header>
+
+        <section class="history-controls">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="historySearchInput" type="search" placeholder="Search event or booking ID...">
+            </div>
+
+            <select id="historyStatusFilter" aria-label="Filter by status">
+                <option value="all">All Status</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+
+            <select id="historySortSelect" aria-label="Sort bookings">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="amount-desc">Amount: High to Low</option>
+                <option value="amount-asc">Amount: Low to High</option>
+            </select>
+        </section>
+
+        <section class="history-summary">
+            <div class="summary-card">
+                <span>Total Bookings</span>
+                <strong id="totalBookingsCount">0</strong>
+            </div>
+            <div class="summary-card">
+                <span>Total Tickets</span>
+                <strong id="totalTicketsCount">0</strong>
+            </div>
+            <div class="summary-card">
+                <span>Total Spent</span>
+                <strong id="totalSpentAmount">₹0</strong>
+            </div>
+        </section>
+
+        <main id="bookingHistoryList" class="history-list">
+            <p class="history-empty">Loading booking history...</p>
+        </main>
+    </div>
+
+    <script type="module" src="booking-history.js"></script>
+</body>
+
+</html>

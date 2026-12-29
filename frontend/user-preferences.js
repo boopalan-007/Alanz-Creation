@@ -11,7 +11,27 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
 const NOTIFICATION_KEY = "alanzNotifications";
-const LANGUAGE_KEY = "alanzLanguage";
+const AUTO_DOWNLOAD_KEY = "alanzAutoDownloadTicket";
+const HIGH_CONTRAST_QR_KEY = "alanzHighContrastQR";
+
+function applyHighContrastSideEffect(enabled) {
+    const active = Boolean(enabled);
+    localStorage.setItem(HIGH_CONTRAST_QR_KEY, String(active));
+
+    if (typeof document !== "undefined") {
+        document.documentElement?.classList.toggle("qr-high-contrast-mode", active);
+    }
+
+    if (typeof window !== "undefined") {
+        window.dispatchEvent(
+            new CustomEvent("alanz:high-contrast-qr-change", {
+                detail: { highContrastQR: active }
+            })
+        );
+    }
+
+    return active;
+}
 
 export async function syncUserPreferences(user) {
     if (!user) return null;
@@ -49,12 +69,19 @@ export async function syncUserPreferences(user) {
             ? data.notificationToggle
             : localStorage.getItem(NOTIFICATION_KEY) !== "false";
 
+    const autoDownloadTicket =
+        typeof data.autoDownloadTicket === "boolean"
+            ? data.autoDownloadTicket
+            : localStorage.getItem(AUTO_DOWNLOAD_KEY) !== "false";
+
+    const highContrastQR =
+        typeof data.highContrastQR === "boolean"
+            ? data.highContrastQR
+            : localStorage.getItem(HIGH_CONTRAST_QR_KEY) === "true";
+
     localStorage.setItem(NOTIFICATION_KEY, String(notificationToggle));
-
-    const language =
-        data.language || localStorage.getItem(LANGUAGE_KEY) || "English";
-
-    localStorage.setItem(LANGUAGE_KEY, language);
+    localStorage.setItem(AUTO_DOWNLOAD_KEY, String(autoDownloadTicket));
+    applyHighContrastSideEffect(highContrastQR);
 
     const name =
         data.name ||
@@ -80,7 +107,8 @@ export async function syncUserPreferences(user) {
         isDark,
         theme: isDark ? "dark" : "light",
         notificationToggle,
-        language,
+        autoDownloadTicket,
+        highContrastQR,
         raw: data
     };
 }
@@ -109,15 +137,27 @@ export async function saveThemePreference(uid, isDark) {
     }
 }
 
-export async function saveAllUserPreferences(uid, { isDark, notificationToggle, language }) {
+export async function saveAllUserPreferences(
+    uid,
+    {
+        isDark,
+        notificationToggle,
+        autoDownloadTicket = true,
+        highContrastQR = false
+    }
+) {
     const dark = Boolean(isDark);
+    const notifEnabled = Boolean(notificationToggle);
+    const autoDownloadEnabled = Boolean(autoDownloadTicket);
+    const qrHighContrastEnabled = Boolean(highContrastQR);
 
     if (typeof window.setGlobalTheme === "function") {
         window.setGlobalTheme(dark);
     }
 
-    localStorage.setItem(NOTIFICATION_KEY, String(Boolean(notificationToggle)));
-    localStorage.setItem(LANGUAGE_KEY, language || "English");
+    localStorage.setItem(NOTIFICATION_KEY, String(notifEnabled));
+    localStorage.setItem(AUTO_DOWNLOAD_KEY, String(autoDownloadEnabled));
+    applyHighContrastSideEffect(qrHighContrastEnabled);
 
     if (!uid) return;
 
@@ -126,8 +166,9 @@ export async function saveAllUserPreferences(uid, { isDark, notificationToggle, 
         {
             theme: dark ? "dark" : "light",
             themeToggle: dark,
-            notificationToggle: Boolean(notificationToggle),
-            language: language || "English",
+            notificationToggle: notifEnabled,
+            autoDownloadTicket: autoDownloadEnabled,
+            highContrastQR: qrHighContrastEnabled,
             updatedAt: serverTimestamp()
         },
         { merge: true }
@@ -136,4 +177,12 @@ export async function saveAllUserPreferences(uid, { isDark, notificationToggle, 
 
 export function getCachedNotificationEnabled() {
     return localStorage.getItem(NOTIFICATION_KEY) !== "false";
+}
+
+export function getCachedAutoDownloadTicket() {
+    return localStorage.getItem(AUTO_DOWNLOAD_KEY) !== "false";
+}
+
+export function getCachedHighContrastQR() {
+    return localStorage.getItem(HIGH_CONTRAST_QR_KEY) === "true";
 }

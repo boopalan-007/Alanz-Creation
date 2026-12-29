@@ -1019,3 +1019,8 @@ themeToggle?.addEventListener("click", async () => {
 });
 
 setInterval(updateAndDisplayEvents, 15000);
+
+document.getElementById("bookingHistoryBtn")?.addEventListener("click", (e) => {
+    const target = e.currentTarget.dataset.href || "booking-history.html";
+    window.location.href = target;
+});

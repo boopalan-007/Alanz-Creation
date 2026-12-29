@@ -94,6 +94,15 @@ function formatPriceLabel(amount) {
     return Number(amount) === 0 ? "FREE (₹0)" : formatCurrency(amount);
 }
 
+function isSameUserBooking(booking, uid) {
+    if (!booking || !uid) return false;
+    return (
+        booking.createdBy === uid ||
+        booking.userId === uid ||
+        booking.uid === uid
+    );
+}
+
 async function parseJsonSafe(res, fallbackLabel) {
     const rawText = await res.text();
     if (!rawText) {
@@ -366,7 +375,7 @@ function generateDemoTicket() {
     document
         .getElementById("goHistoryBtn")
         .addEventListener("click", () => {
-            window.location.href = "booking.html#history";
+            window.location.href = "booking-history.html";
         });
 }
 
@@ -383,6 +392,7 @@ async function saveConfirmedBooking({ user, total, isFree, creatorVendorId, paym
         eventId: pendingBooking.eventId || "",
         name: pendingBooking.name,
         email: pendingBooking.email,
+        accountEmail: user.email || pendingBooking.accountEmail || "",
         phone: pendingBooking.phone || "",
         event: pendingBooking.event,
         eventDate: pendingBooking.eventDate,
@@ -403,6 +413,8 @@ async function saveConfirmedBooking({ user, total, isFree, creatorVendorId, paym
         payoutStatus: isFree ? "NOT_APPLICABLE" : "AUTO_SPLIT",
         isDemo: false,
         createdBy: user.uid,
+        userId: user.uid,
+        uid: user.uid,
         createdAt: serverTimestamp()
     };
 
@@ -494,7 +506,7 @@ async function completePayment() {
             }));
 
             const duplicateUserBooking = existingEventBookings.find(
-                (b) => b.createdBy === user.uid && isConfirmedBooking(b)
+                (b) => isSameUserBooking(b, user.uid) && isConfirmedBooking(b)
             );
             if (duplicateUserBooking) {
                 throw new Error(
