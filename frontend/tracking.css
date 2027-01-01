@@ -632,3 +632,22 @@ body.light-mode #eventSelect option {
     background: #ffffff;
     color: #172033;
 }
+
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+    pointer-events: auto;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.footer-social a:hover {
+    color: #818cf8;
+    transform: translateY(-2px);
+}
